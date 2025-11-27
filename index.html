@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh_TW">
+<head>
+<link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="content.css" />
+<link rel="stylesheet" type="text/css" href="nav.css" />
+<meta http-equiv="content-type" content="text/html;  charset=utf-8" />
+<title>20251120 </title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+<meta name="author" content="123" />
+<link rel="license" type="text/html" href="http://creativecommons.org/licenses/by-sa/4.0/" />
+<meta name="generator" content="eXeLearning 2.9 Portable - exelearning.net" />
+<meta name="description" content="123" />
+<!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
+<script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="common_i18n.js"></script>
+<script type="text/javascript" src="common.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Google 可愛圓潤字體與粉色主題樣式（放在所有外部 css 之後，確保覆寫） -->
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  /* 全站背景與主要字型 */
+  :root{
+    --pink-100: #fff0f6;
+    --pink-200: #ffd6e8;
+    --pink-300: #ffc1dc;
+    --text-color: #3a2b2b;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+  }
+
+  body {
+    background: linear-gradient(180deg, var(--pink-100), var(--pink-200));
+    color: var(--text-color);
+    font-family: 'M PLUS Rounded 1c', 'Manpukumaru', "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif !important;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* header 與主要區塊也粉粉的 */
+  #header {
+    background: var(--pink-300);
+    color: #2b1f1f;
+    padding: 12px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  #headerContent { font-weight:700; }
+
+  /* siteNav 整體 */
+  #siteNav {
+    background-color: rgba(255, 230, 240, 0.9) !important; /* 淡淡粉紅 */
+    border: 1px solid rgba(255,200,220,0.8);
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin: 12px 16px;
+    font-family: inherit;
+  }
+
+  /* 主選單（頂層） - 更高權重確保覆寫 nav.css */
+  #siteNav > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  #siteNav > ul > li { position: relative; }
+
+  /* 主要連結字體大小 25px */
+  #siteNav > ul > li > a,
+  #siteNav > ul > li > a.active,
+  #siteNav > ul > li > a.daddy {
+    font-size: 25px !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+    color: var(--text-color) !important;
+    padding: 8px 10px !important;
+    border-radius: 6px;
+    transition: background .18s ease, transform .12s ease;
+  }
+
+  #siteNav > ul > li > a:hover {
+    background: rgba(255,210,235,0.9);
+    transform: translateY(-2px);
+  }
+
+  /* 次選單（巢狀 ul）字體大小 20px */
+  #siteNav ul ul {
+    list-style: none;
+    margin: 6px 0 0 0;
+    padding: 8px;
+    background: rgba(255,240,245,0.8);
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+    position: absolute;
+    left: 0;
+    top: 110%;
+    display: none; /* 若想要顯示次選單，移除 display:none 或用 JS 切換 */
+    z-index: 30;
+  }
+
+  /* 顯示次選單（若 nav.css 使用 hover 顯示，這裡保留樣式） */
+  #siteNav > ul > li:hover > ul { display: block; }
+
+  #siteNav ul ul li a {
+    font-size: 20px !important;
+    display: block !important;
+    padding: 6px 10px !important;
+    text-decoration: none !important;
+    color: var(--text-color) !important;
+  }
+
+  #siteNav ul ul li a:hover {
+    background: rgba(255,220,235,0.95);
+    border-radius: 6px;
+  }
+
+  /* 主要內容區塊也做粉色邊框風格 */
+  #main-wrapper, #content {
+    background: rgba(255,255,255,0.7);
+    margin: 12px 16px;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  }
+
+  /* 響應式：小螢幕調整字體與排列 */
+  @media (max-width: 600px) {
+    #siteNav > ul { flex-direction: column; gap: 8px; }
+    #siteNav > ul > li > a { font-size: 22px !important; }
+    #siteNav ul ul { position: static; display: block; box-shadow: none; padding: 6px 8px; margin-top:6px; }
+    #siteNav ul ul li a { font-size: 18px !important; }
+  }
+
+  /* 小元件美化 */
+  a { color: #3a2b2b; }
+  .pagination a.next { background: linear-gradient(90deg,#ffd6e8,#ffb6d2); padding:6px 10px; border-radius:6px; text-decoration:none; color:inherit; }
+</style>
+
+</head>
+<body class="exe-web-site" id="exe-node-0"><script type="text/javascript">document.body.className+=" js"</script>
+<div id="content">
+<p id="skipNav"><a href="#main" class="sr-av">跳過導覽</a></p>
+<header id="header" ><div id="headerContent">20251120</div></header>
+<nav id="siteNav">
+<ul>
+   <li id="active"><a href="index.html" class="active daddy main-node">首頁</a></li>
+   <li><a href="_.html" class="daddy">第一單元 數位教材製作</a>
+   <ul class="other-section">
+      <li><a href="__.html" class="no-ch">教學目標</a></li>
+      <li><a href="__0.html" class="no-ch">教學內容</a></li>
+      <li><a href="__1.html" class="no-ch">測驗卷</a></li>
+   </ul>
+   </li>
+   <li><a href="_0.html" class="daddy">第二單元 教材製作工具</a>
+   <ul class="other-section">
+      <li><a href="__2.html" class="no-ch">測驗卷</a></li>
+   </ul>
+   </li>
+</ul>
+</nav>
+<div id='topPagination'>
+<nav class="pagination noprt">
+<a href="_.html" class="next"><span>下一頁<span> &raquo;</span></span></a>
+</nav>
+</div>
+<div id="main-wrapper">
+<section id="main">
+<header id="nodeDecoration"><h1 id="nodeTitle">首頁</h1></header>
+<div id="packageLicense" class="cc cc-by-sa">
+<p><span>授權條款為</span> <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC 授權 -- 相同方式分享條款 4.0 版</a></p>
+</div>
+</section>
+</div>
+<div id='bottomPagination'>
+<nav class="pagination noprt">
+<a href="_.html" class="next"><span>下一頁<span> &raquo;</span></span></a>
+</nav>
+</div>
+</div>
+<p id="made-with-eXe"><a href="https://exelearning.net/" target="_blank" rel="noopener"><span>使用 eXeLearning 製作<span> (新視窗)</span></span></a></p><script type="text/javascript" src="_intef_js.js"></script></body></html>
